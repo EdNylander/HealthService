@@ -1,0 +1,34 @@
+﻿@model List<HealthMonitorService.Models.UrlMonitorResult>
+
+<h2>History - @ViewBag.Target.Name</h2>
+
+<p>@ViewBag.Target.Url</p>
+
+<a asp-controller="UrlMonitor" asp-action="Index">Back to Dashboard</a>
+
+<br />
+<br />
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Checked Date</th>
+            <th>Status Code</th>
+            <th>Response Time</th>
+            <th>Healthy</th>
+            <th>Error</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var result in Model)
+        {
+            <tr>
+                <td>@result.CheckedDate.ToString("MM/dd/yyyy hh:mm tt")</td>
+                <td>@result.HttpStatusCode</td>
+                <td>@result.ResponseTimeMs ms</td>
+                <td>@result.IsHealthy</td>
+                <td>@result.ErrorMessage</td>
+            </tr>
+        }
+    </tbody>
+</table>

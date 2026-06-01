@@ -1,0 +1,54 @@
+﻿@model List<HealthMonitorService.Models.UrlMonitorDashboardItem>
+
+<h2>URL / Service Health Monitor</h2>
+
+<form asp-controller="UrlMonitor" asp-action="RunNow" method="post">
+    <button type="submit" class="btn btn-primary">Run Check Now</button>
+</form>
+
+<br />
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>URL</th>
+            <th>Status</th>
+            <th>Response Time</th>
+            <th>Last Checked</th>
+            <th>History</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var result = item.LastResult;
+
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Url</td>
+                <td>
+                    @if (result == null)
+                    {
+                        <span>Never checked</span>
+                    }
+                    else if (result.IsHealthy)
+                    {
+                        <span class="text-success">Healthy (@result.HttpStatusCode)</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Down (@result.HttpStatusCode)</span>
+                    }
+                </td>
+                <td>@(result != null ? result.ResponseTimeMs + " ms" : "")</td>
+                <td>@(result != null ? result.CheckedDate.ToString("MM/dd/yyyy hh:mm tt") : "")</td>
+                <td>
+                    <a asp-controller="UrlMonitor" asp-action="History" asp-route-id="@item.Id">
+                        View History
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
